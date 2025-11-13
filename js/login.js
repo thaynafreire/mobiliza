@@ -17,7 +17,7 @@ function mostrarToast(mensagem, corFundo = "#4CAF50") {
 function validarDados(email, senha) {
     console.log('Validando dados:', { email, senha })
     if (email === '' || senha === '') {
-        mostrarToast("Please, complete all required fields", "#f44336")
+        mostrarToast("Por favor, preencha todos os campos!", "#f44336")
         return false 
     }
     return true 
@@ -25,12 +25,8 @@ function validarDados(email, senha) {
 
 // função login
 async function login() {
-    console.log('Iniciando função login...')
-
     const email = document.getElementById('email').value
     const senha = document.getElementById('senha').value
-
-    console.log('Dados capturados do formulário:', { email, senha })
 
     if (!validarDados(email, senha)) return
 
@@ -40,53 +36,45 @@ async function login() {
 
     const options = {
         method: 'POST', 
-        headers: {
-            'Content-Type': 'application/json' 
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data) 
     }
 
-    try {
-        console.log('Enviando requisição para login...')
-
-        const response = await fetch(urlLogin, options)
-        const result = await response.json()
-
-        console.log('Resposta da API de login:', result)
-
-        if (result.status) {
-            mostrarToast("Bem vindo!")
-
-            console.log('Login realizado com sucesso! Buscando lista de usuários...')
-
-            const respostaUsuarios = await fetch(urlUsuarios)
-            const listaUsuarios = await respostaUsuarios.json()
-
-            console.log('Lista de usuários recebida:', listaUsuarios)
-
-            const usuarioLogado = listaUsuarios.usuarios.find(usuario => {
-                const entrada = email.toLowerCase()
-                return (
-                    (usuario.email && usuario.email.toLowerCase() === entrada) ||
-                    (usuario.username && usuario.username.toLowerCase() === entrada)
-                )
-            })
-            
-
-            if (usuarioLogado) {
-                localStorage.setItem('idUser', usuarioLogado.id)
-                console.log('ID do usuário salvo no localStorage:', usuarioLogado.id)
-                window.location.href = 'home.html'
-            } else {
-                console.warn('Usuário não encontrado na lista!')
-            }
+    const result = await NetworkHandler.safeRequest(urlLogin, options)
+    
+    if (result.error) {
+        if (result.error === 'HTTP_ERROR' || result.error === 'NETWORK_ERROR') {
+            mostrarToast('E-mail ou senha incorretos', "#f44336")
         } else {
-            console.warn('Login falhou. Email ou senha incorretos.')
-            mostrarToast('E-mail ou senha incorretos')
+            NetworkHandler.showError(result.message)
         }
-    } catch (error) {
-        console.error('Erro ao fazer login:', error)
-        mostrarToast('Algo deu errado, tente mais tarde..', "#f44336")
+        return
+    }
+
+    if (result.status) {
+        mostrarToast("Bem vindo!")
+        
+        const listaUsuarios = await NetworkHandler.safeRequest(urlUsuarios)
+        
+        if (listaUsuarios.error) {
+            NetworkHandler.showError(listaUsuarios.message)
+            return
+        }
+
+        const usuarioLogado = listaUsuarios.usuarios.find(usuario => {
+            const entrada = email.toLowerCase()
+            return (
+                (usuario.email && usuario.email.toLowerCase() === entrada) ||
+                (usuario.username && usuario.username.toLowerCase() === entrada)
+            )
+        })
+        
+        if (usuarioLogado) {
+            localStorage.setItem('idUser', usuarioLogado.id)
+            window.location.href = 'home.html'
+        }
+    } else {
+        mostrarToast('E-mail ou senha incorretos', "#f44336")
     }
 }
 
@@ -102,3 +90,18 @@ document.getElementById('img-senha').addEventListener('click', function() {
 
 document.getElementById('login')
     .addEventListener('click', login)
+
+// Navegação por teclado
+document.getElementById('email').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        document.getElementById('senha').focus()
+    }
+})
+
+document.getElementById('senha').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        login()
+    }
+})

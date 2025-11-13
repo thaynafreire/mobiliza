@@ -261,7 +261,7 @@ body{
     .card-pontos {
         margin: 0 auto;
         padding: 2vh 0;
-        max-height: 40vh;
+        max-height: 50vh;
         overflow-y: auto;
         width: 60vw;
         display: flex;
@@ -288,10 +288,10 @@ body{
     .ponto-linha:not(:last-child)::after {
         content: '';
         position: absolute;
-        left: 0.4vw;
+        left: 0.32vw;
         top: 0.8vw;
-        width: 2px;
-        height: calc(100% + 0.7vw);
+        width: 4px;
+        height: calc(100% + 0.3vw);
         background-color: #DADADA;
         z-index: 1;
     }

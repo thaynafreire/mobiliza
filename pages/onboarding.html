@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style-onboarding.css">
+    <script src="../js/onboarding.js" defer></script>
+    <title>Mobiliza - Bem-vindo</title>
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="content">
+            <div class="image-container">
+                <img id="onboarding-image" src="../assets/img/onboarding1.png" alt="Onboarding">
+            </div>
+            
+            <div class="text-container">
+                <h1 id="onboarding-title">Encontre sua melhor rota</h1>
+                <p id="onboarding-description">Planeje seus trajetos utilizando o transporte público de forma rápida e prática.</p>
+            </div>
+            
+            <div class="indicators">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button id="skip-btn" class="skip-btn">Pular</button>
+            <button id="next-btn" class="next-btn">
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

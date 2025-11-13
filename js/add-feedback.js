@@ -1,5 +1,21 @@
 let selectedRating = null;
 
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+    `;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
+        }
+    }, 3000);
+}
+
 // Função para atualizar as imagens das avaliações
 function updateMoodImages() {
     const moodButtons = document.querySelectorAll('.mood');
@@ -66,7 +82,7 @@ async function sendFeedback() {
     
     if (!linha || !selectedRating || !conteudo || !userId) {
         console.log('Validação falhou - campos obrigatórios não preenchidos');
-        alert('Por favor, preencha todos os campos e selecione uma avaliação.');
+        showToast('Por favor, preencha todos os campos e selecione uma avaliação.', 'error');
         return;
     }
     
@@ -89,14 +105,16 @@ async function sendFeedback() {
         const result = await response.json();
         
         if (result.status) {
-            alert('Feedback enviado com sucesso!');
-            window.location.href = 'feedback.html';
+            showToast('Feedback enviado com sucesso!', 'success');
+            setTimeout(() => {
+                window.location.href = 'feedback.html';
+            }, 1500);
         } else {
-            alert('Erro ao enviar feedback. Tente novamente.');
+            showToast('Erro ao enviar feedback. Tente novamente.', 'error');
         }
     } catch (error) {
         console.error('Erro ao enviar feedback:', error);
-        alert('Erro ao enviar feedback. Tente novamente.');
+        showToast('Erro ao enviar feedback. Tente novamente.', 'error');
     }
 }
 

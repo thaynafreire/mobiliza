@@ -1,15 +1,31 @@
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="toast-close">&times;</button>
+    `;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
+        }
+    }, 3000);
+}
+
 async function carregarLinhasFavoritas() {
     try {
         const userId = localStorage.getItem('idUser') || '1';
-        console.log('=== DADOS DO USUÁRIO NO LOCALSTORAGE ===');
-        console.log('idUser:', localStorage.getItem('idUser'));
-        console.log('nomeUser:', localStorage.getItem('nomeUser'));
-        console.log('emailUser:', localStorage.getItem('emailUser'));
-        console.log('Todos os itens do localStorage:', localStorage);
         console.log('Carregando favoritos para usuário:', userId);
-        const response = await fetch(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/favoritos/usuario/${userId}`);
-        const data = await response.json();
-        console.log('Resposta da API de favoritos:', data);
+        const data = await NetworkHandler.safeRequest(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/favoritos/usuario/${userId}`);
+        
+        if (data.error) {
+            NetworkHandler.showError(data.message);
+            await carregarLinhasRecomendadas();
+            return;
+        }
+
         
         if (data.status && data.favoritos && data.favoritos.length > 0) {
             console.log('Favoritos encontrados:', data.favoritos.length);
@@ -148,24 +164,42 @@ async function carregarFotoPerfil() {
     
     if (!userId) return;
     
-    try {
-        const response = await fetch(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/usuario/${userId}`);
-        const data = await response.json();
-        
-        if (data.status && data.usuario && data.usuario.length > 0) {
-            const user = data.usuario[0];
-            
-            const fotoPerfil = document.querySelector('#foto-perfil img');
-            fotoPerfil.src = user.foto && user.foto !== "foto maneira.png" ? user.foto : defaultImage;
-            fotoPerfil.onerror = () => fotoPerfil.src = defaultImage;
-        }
-    } catch (error) {
-        console.error('Erro ao carregar foto de perfil:', error);
+    const data = await NetworkHandler.safeRequest(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/usuario/${userId}`);
+    
+    if (data.error) return;
+    
+    if (data.status && data.usuario && data.usuario.length > 0) {
+        const user = data.usuario[0];
+        const fotoPerfil = document.querySelector('#foto-perfil img');
+        fotoPerfil.src = user.foto && user.foto !== "foto maneira.png" ? user.foto : defaultImage;
+        fotoPerfil.onerror = () => fotoPerfil.src = defaultImage;
+    }
+}
+
+async function carregarNomeUsuario() {
+    const userId = localStorage.getItem('idUser');
+    
+    if (!userId) return;
+    
+    const data = await NetworkHandler.safeRequest(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/usuario/${userId}`);
+    
+    if (data.error) return;
+    
+    if (data.status && data.usuario && data.usuario.length > 0) {
+        const user = data.usuario[0];
+        const nomeUsuario = document.getElementById('nome-usuario');
+        nomeUsuario.textContent = user.username || 'usuário';
     }
 }
 
 carregarLinhasFavoritas();
 carregarFotoPerfil();
+carregarNomeUsuario();
+
+// Adiciona evento de clique no ícone de info para redirecionar ao onboarding
+document.getElementById('info-icon').addEventListener('click', () => {
+    window.location.href = 'onboarding.html';
+});
 
 // Adiciona evento de clique na foto de perfil para redirecionar ao perfil
 document.getElementById('foto-perfil').addEventListener('click', () => {
@@ -240,7 +274,7 @@ async function pesquisarRota() {
     
     if (!origem || origem === 'Selecione o local de partida' || !destino || destino === 'Selecione um destino') {
         console.log('Campos vazios ou com placeholder');
-        alert('Por favor, preencha tanto a origem quanto o destino');
+        showToast('Por favor, preencha tanto a origem quanto o destino', 'error');
         return;
     }
     
@@ -280,12 +314,12 @@ async function pesquisarRota() {
         } else {
             console.log('Erro na busca da rota:', data.message || 'Erro desconhecido');
             loadingSearch.style.display = 'none';
-            alert('Não foi possível encontrar uma rota. Tente novamente.');
+            showToast('Não foi possível encontrar uma rota. Tente novamente.', 'error');
         }
     } catch (error) {
         console.error('Erro na requisição:', error);
         loadingSearch.style.display = 'none';
-        alert('Erro de conexão. Tente novamente.');
+        showToast('Erro de conexão. Tente novamente.', 'error');
     } finally {
         // Garante que o loading seja ocultado em qualquer caso
         setTimeout(() => {

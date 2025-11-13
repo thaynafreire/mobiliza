@@ -118,30 +118,21 @@ async function cadastrar() {
 
     const url = 'https://mobilizaapp.azurewebsites.net/v1/mobiliza/usuario'
 
-    try {
-      console.log('Dados enviados:', JSON.stringify(data, null, 2))
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      })
+    const result = await NetworkHandler.safeRequest(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
 
-      if (!response.ok) {
-        const erro = await response.json()
-        throw new Error(erro.message || 'Erro desconhecido')
-      }
-
-      const result = await response.json()
-      mostrarToast('Bem vindo! Seu cadastro foi bem sucedido!')
-      setTimeout(() => {
-        window.location.href = 'login.html'
-      }, 1000)
-
-
-    } catch (error) {
-      mostrarToast('Algo deu errado. Tente mais tarde..', "#f44336")
-      console.error('Erro ao fazer cadastro:', error)
+    if (result.error) {
+      NetworkHandler.showError(result.message)
+      return
     }
+
+    mostrarToast('Bem vindo! Seu cadastro foi bem sucedido!')
+    setTimeout(() => {
+      window.location.href = 'login.html'
+    }, 1000)
   } catch (error) {
     console.error('Erro geral:', error)
   }
@@ -162,3 +153,32 @@ const botaoCadastrar = document.getElementById('cadastro')
 if (botaoCadastrar) {
   botaoCadastrar.addEventListener('click', cadastrar)
 }
+
+// Navegação por teclado
+document.getElementById('nome').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        document.getElementById('nome-usuario').focus()
+    }
+})
+
+document.getElementById('nome-usuario').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        document.getElementById('email').focus()
+    }
+})
+
+document.getElementById('email').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        document.getElementById('senha').focus()
+    }
+})
+
+document.getElementById('senha').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        e.preventDefault()
+        cadastrar()
+    }
+})

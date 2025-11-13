@@ -168,7 +168,7 @@ async function displayFeedbacks(feedbacks, userData) {
                 </div>
                 <div class="excluir-feedback" style="text-align: right; margin-top: 0.5vh;">
                     <img src="../assets/img/exluir-feedback.png" alt="Excluir feedback" 
-                         style="width: 1vw; height: 1vw; min-width: 12px; min-height: 12px; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; margin-right: 1vw;" 
+                         style="width: 0.5vw; height: auto; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; margin-right: 1vw; margin-bottom: 1vw"; 
                          onclick="excluirFeedback(${feedback.id})" 
                          onmouseover="this.style.opacity='1'" 
                          onmouseout="this.style.opacity='0.7'">
@@ -181,26 +181,71 @@ async function displayFeedbacks(feedbacks, userData) {
     console.log('HTML gerado e inserido no container');
 }
 
-async function excluirFeedback(feedbackId) {
-    if (!confirm('Tem certeza que deseja excluir este feedback?')) {
-        return;
-    }
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `toast toast-${type}`;
+    toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; margin-left: 10px;">&times;</button>
+    `;
+    document.body.appendChild(toast);
     
-    try {
-        const response = await fetch(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/feedback/${feedbackId}`, {
-            method: 'DELETE'
-        });
-        
-        if (response.ok) {
-            alert('Feedback excluído com sucesso!');
-            loadUserFeedbacks(); // Recarrega a lista
-        } else {
-            alert('Erro ao excluir feedback. Tente novamente.');
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
         }
-    } catch (error) {
-        console.error('Erro ao excluir feedback:', error);
-        alert('Erro ao excluir feedback. Tente novamente.');
-    }
+    }, 3000);
+}
+
+function showConfirmToast(message, onConfirm) {
+    const overlay = document.createElement('div');
+    overlay.className = 'toast-overlay';
+    
+    const confirmToast = document.createElement('div');
+    confirmToast.className = 'confirm-toast';
+    confirmToast.innerHTML = `
+        <p>${message}</p>
+        <div class="toast-buttons">
+            <button class="toast-btn toast-btn-cancel">Cancelar</button>
+            <button class="toast-btn toast-btn-confirm">Excluir</button>
+        </div>
+    `;
+    
+    overlay.appendChild(confirmToast);
+    document.body.appendChild(overlay);
+    
+    const cancelBtn = confirmToast.querySelector('.toast-btn-cancel');
+    const confirmBtn = confirmToast.querySelector('.toast-btn-confirm');
+    
+    cancelBtn.onclick = () => overlay.remove();
+    confirmBtn.onclick = () => {
+        overlay.remove();
+        onConfirm();
+    };
+    
+    overlay.onclick = (e) => {
+        if (e.target === overlay) overlay.remove();
+    };
+}
+
+async function excluirFeedback(feedbackId) {
+    showConfirmToast('Tem certeza que deseja excluir este feedback?', async () => {
+        try {
+            const response = await fetch(`https://mobilizaapp.azurewebsites.net/v1/mobiliza/feedback/${feedbackId}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.ok) {
+                showToast('Feedback excluído com sucesso!', 'success');
+                loadUserFeedbacks();
+            } else {
+                showToast('Erro ao excluir feedback. Tente novamente.', 'error');
+            }
+        } catch (error) {
+            console.error('Erro ao excluir feedback:', error);
+            showToast('Erro ao excluir feedback. Tente novamente.', 'error');
+        }
+    });
 }
 
 // Torna a função global para ser acessível pelo onclick

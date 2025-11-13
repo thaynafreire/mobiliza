@@ -1,0 +1,201 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.canto-superior{
+    display: none;
+}
+
+.canto-inferior {
+    display: none;
+}
+
+.icon-recuperacao-de-senha{
+    margin-bottom: 1%;
+}
+
+.icon-recuperacao-de-senha img{
+    width: 7vw;
+    height: auto;
+}
+
+.mensagem-inicial{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2.5%;
+}
+
+h3{
+    font-size: 1.2rem;
+    color: #363D38;
+    font-weight: 600;
+    margin-bottom: 4%;
+}
+
+h4{
+    font-size: 1rem;
+    font-weight: 300;
+    color: #808080;
+}
+
+#enviar{
+    margin-top: 2%;
+    font-family: "Inter", sans-serif;
+    width: 100%;
+    padding: 3%;
+    border: none;
+    border-radius: 7px;
+    background-color: #16A34A;
+    color: #FEFEFE;
+    font-weight: 400;
+    cursor: pointer;
+    margin-bottom: 0vw;
+    transition: 0.4s;
+    font-size: 0.9rem;
+} 
+
+#enviar:hover {
+    background-color: #19b552;
+}
+
+.codigo-inputs{
+    display: flex;
+    justify-content: center;
+    gap: 2vw;
+    margin-bottom: 8%;
+}
+
+.codigo-inputs input{
+    width: 12vw;
+    max-width: 50px;
+    height: 12vw;
+    max-height: 50px;
+    text-align: center;
+    font-size: 1.5rem;
+    border: 1px solid #C7C7C7;
+    border-radius: 8px;
+    background-color: #D3D3D3;
+    outline: none;
+    transition: border 0.3s, background-color 0.3s;
+}
+
+.codigo-inputs input:focus{
+    border-color: #16A34A;
+    background-color: #bdbdbd;
+}
+
+@media (max-width: 640px) {
+
+    .canto-superior{
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 30%;   
+        height: 3%;   
+        background: #16A34A; 
+        border-bottom-right-radius: 60px; 
+    }
+
+    .canto-inferior {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 30%;   
+        height: 3%; 
+        background: #16A34A;
+        border-top-left-radius: 60px; 
+    }
+
+    .icon-recuperacao-de-senha{
+        margin-bottom: 5%;
+    }
+
+    .icon-recuperacao-de-senha img{
+        width: 25vw;
+        height: auto;
+    }
+
+    .mensagem-inicial{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 10%;
+    }
+
+    h3{
+        font-size: 1.2rem;
+        color: #363D38;
+        font-weight: 600;
+        margin-bottom: 4%;
+    }
+
+    h4{
+        font-size: 1rem;
+        font-weight: 300;
+        color: #808080;
+    }
+
+    #enviar{
+        margin-top: 8%;
+        font-family: "Inter", sans-serif;
+        width: 100%;
+        padding: 2vw;
+        border: none;
+        border-radius: 7px;
+        background-color: #16A34A;
+        color: #FEFEFE;
+        font-weight: 400;
+        cursor: pointer;
+        margin-bottom: 10%;
+        transition: 0.4s;
+    } 
+
+    #enviar:hover {
+        background-color: #19b552;
+    }
+
+    .codigo-inputs{
+        display: flex;
+        justify-content: center;
+        gap: 2vw;
+        margin-bottom: 8%;
+    }
+
+    .codigo-inputs input{
+        width: 12vw;
+        max-width: 50px;
+        height: 12vw;
+        max-height: 50px;
+        text-align: center;
+        font-size: 1.5rem;
+        border: 1px solid #C7C7C7;
+        border-radius: 8px;
+        background-color: #D3D3D3;
+        outline: none;
+        transition: border 0.3s, background-color 0.3s;
+    }
+
+    .codigo-inputs input:focus{
+        border-color: #16A34A;
+        background-color: #bdbdbd;
+    }
+}

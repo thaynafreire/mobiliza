@@ -1,0 +1,53 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol, li{
+    list-style: none;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 1s ease; 
+    opacity: 1;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+.imagem-splash img {
+    width: 100%;
+    height: auto;
+    content: url('../assets/img/splash-web.png'); 
+}
+
+
+@media (max-width: 640px) {
+
+    .imagem-splash{
+        align-items: center;
+        justify-content: center;
+    }
+
+    .imagem-splash img{
+        width: 100vw;
+        height: auto;
+        content: url('../assets/img/splash-mobile.png'); 
+    }
+}

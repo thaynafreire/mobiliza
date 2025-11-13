@@ -1,0 +1,535 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol, li{
+    list-style: none;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+
+    flex-direction: column;
+    display: flex;
+}
+
+@media (min-width: 641px) {
+    .menu-web {
+        position: fixed;         
+        top: 0;                  
+        left: 0;                 
+        width: 100%;             
+        height: 8vh;             
+        background-color: #FEFEFE;  
+        border: 0.5px solid #F6F6F6;
+        z-index: 1000;
+        display: flex;           
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3vw;           
+    }
+
+    .menu-web img {
+        position: absolute;
+        left: 0;
+        width: 5vw; 
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+        margin-left: 10vw;
+        cursor:auto;
+    }
+
+    .menu{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 10vw;  
+        height: 100vh;                                  
+        background-color: #FEFEFE;
+        display: flex;
+        flex-direction: column;       
+        align-items: flex-start;       
+        justify-content: flex-start;
+        padding: 12vh 2.2vw;              
+        gap: 3vh;                     
+        z-index: 1000;
+    }
+
+    .item-menu, 
+    .item-menu-ativo{
+        display: flex;
+        flex-direction: row;           
+        align-items: center;
+        gap: 1vw;                      
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .icone-inicio,
+    .icone-linhas,
+    .icone-feedback,
+    .icone-perfil{
+        width: 1.1vw;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .item-menu span,
+    .item-menu-ativo span{
+        font-size: 0.9rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .item-menu-ativo span{
+        color: #16A34A;
+        font-weight: 600;
+    }
+
+    .header-linhas {
+        margin-left: 10vw;
+        margin-top: 8vh;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        width: calc(90vw);
+        padding: 2vh 3vw;
+    }
+
+    .topo-linhas {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    
+    #foto-perfil img {
+        width: 2vw;
+        height: auto;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .botao-emergencia img {
+        width: 4vw;
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+    }
+
+    .card-linha {
+        display: flex;
+        align-items: center;
+        justify-content: center; 
+        gap: 2vw;
+        margin-top: 3vh;
+        width: 100%;
+    }
+    
+    .icone-seta {
+        width: 0.8vw;
+        height: auto;
+        cursor: pointer;
+    }
+    
+    .icone-estrela {
+        width: auto;
+        height: 2vh;
+        cursor: pointer;
+    }
+    
+    .card-onibus {
+        background-color: #FEFEFE;
+        border: 1px solid #DADADA;
+        border-bottom: 0.3vw solid #888888;
+        border-radius: 0.5vw;
+        display: flex;
+        align-items: center;
+        padding: 0.5vh 1vw;
+        min-width: max-content;
+    }
+    
+    .icone-transporte {
+        width: 1vw;
+        height: auto;
+        object-fit: contain;
+    }
+    
+    .numero-onibus {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #363D38;
+        margin-left: 0.5vw;
+    }
+    
+    .conteudo-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-sentido-linha {
+        margin-top: 2vh;
+        background-color: #16A34A;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding: 2vh 3vw;
+        color: #FEFEFE;
+        width: 100%;
+    }
+
+    .card-sentido-linha p {
+        font-size: 0.8rem;
+        color: #464646;
+        font-weight: 600;
+        margin: 0;
+        position: absolute;
+        left: 13vw;
+    }
+    
+    .sentido {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1vw;
+        margin: 0;
+    }
+    
+    .img-sentido {
+        width: 2vw;
+        height: auto;
+    }
+    
+    .sentido h4 {
+        font-size: 1rem;
+        font-weight: 550;
+        color: #E7E7E7;
+        margin: 0;
+    }
+
+    .grade-horaria{
+        margin-left: 10vw;
+        display: flex;
+        width: calc(90vw);
+        padding: 2vh 3vw;
+        margin-top: 2vh;
+        flex-direction: column;
+        height: calc(100vh - 35vh);
+        overflow-y: auto;
+    }
+
+    .grade-horaria h5 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #127C39;
+        margin-bottom: 2vh;
+    }
+
+    .cards-grade-horaria{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8vw, 1fr));
+        gap: 1vw;
+    }
+
+    .card-grade-horaria{
+        align-items: center;
+        text-align: center;
+        border: #CCCCCC solid 0.1vw;
+        border-radius: 0.5vw;
+        padding: 1.5vh 1vw;
+        cursor: pointer;
+        margin: 0;
+        transition: all 0.2s ease;
+    }
+
+    .card-grade-horaria:hover {
+        background-color: #f8f8f8;
+        border-color: #16A34A;
+    }
+
+    .card-grade-horaria p{
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #363D38;
+        margin: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    
+    body {
+        padding-bottom: 0;
+        overflow: hidden;
+    }
+    
+    .menu-web{
+        display: none;
+    }
+
+    .menu{
+        position: fixed;
+        bottom: 1.8vh;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .item-menu{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu span{
+        font-size: 0.7rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .icone-inicio{
+        width: 17%;
+        height: auto;
+        margin-bottom: 0.5vh;
+    }
+
+    .icone-linhas{
+        margin-right: 2vw;
+        margin-top: -0.8vh;
+        width: 28%;
+        height: auto;
+        margin-bottom: 1.2vh;
+    }
+
+    .icone-linhas-span{
+        margin-right: 2vw;
+        margin-top: -1vh;
+    }
+
+    .icone-feedback{
+        width: 20%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil{
+        width: 16%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil-span{
+        margin-bottom: -0.2vh;
+    }
+
+    .item-menu-ativo{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu-ativo span{
+        font-size: 0.7rem;
+        color: #16A34A;
+        font-weight: 500;
+    }
+
+
+
+    .header-linhas {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        width: 100%;
+        padding: 0.5vh 6vw;
+    }
+    
+
+    .topo-linhas {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    
+    #foto-perfil img {
+        width: 7vw;
+        height: auto;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .botao-emergencia img {
+        width: 15vw;
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+        margin-right: -6vw;
+    }
+
+    .card-linha {
+        display: flex;
+        align-items: center;
+        justify-content: center; 
+        gap: 5vw;
+        margin-top: 12vh;
+        width: 100%;
+    }
+    
+    .icone-seta {
+        width: 1.5vw;
+        height: auto;
+        cursor: pointer;
+        margin-right: 20vw;
+    }
+    
+    .icone-estrela {
+        width: auto;
+        height: 1.5vh;
+        cursor: pointer;
+        margin-bottom: 0.3vh;
+        margin-left: 20vw;
+        margin-right: 10vw;
+    }
+    
+    .card-onibus {
+        background-color: #FEFEFE;
+        border: 1px solid #DADADA;
+        border-bottom: 0.9vw solid #888888;
+        border-radius: 1vw;
+        display: flex;
+        align-items: center;
+        padding: 0.4vh 1vw;
+        min-width: max-content;
+    }
+    
+    
+    .icone-transporte {
+        width: 2.8vw;
+        height: auto;
+        object-fit: contain;
+    }
+    
+    .numero-onibus {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #363D38;
+        margin-left: 1.2vw;
+    }
+    
+    .conteudo-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-sentido-linha {
+        margin-top: 2vw;
+        background-color: #16A34A;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        justify-content: center;
+        padding: 5vw;
+        color: #FEFEFE;
+        text-align: center;
+    }
+
+    .card-sentido-linha p {
+        font-size: 0.7rem;
+        margin-top: 1vh;
+        color: #464646;
+        font-weight: 600;
+        margin-left: -7vw;
+        margin-right: 30vw;
+        margin-bottom: 1vw;
+    }
+    
+    .sentido {
+        margin-top: 1.2vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2vw;
+        margin-right: 30vw;
+        margin-left: 9vw;
+        margin-bottom: 2vw;
+    }
+    
+    .img-sentido {
+        width: 7vw;
+        height: auto;
+    }
+    
+    .sentido h4 {
+        font-size: 1rem;
+        font-weight: 550;
+        color: #E7E7E7;
+    }
+
+    .grade-horaria{
+        display: flex;
+        width: 100%;
+        padding: 0 15vw;
+        margin-top: 10vw;
+        flex-direction: column;
+        height: calc(100vh - 50vh);
+        overflow-y: auto;
+        padding-bottom: 10vh;
+    }
+
+    .grade-horaria h5 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #127C39;
+    }
+
+    .cards-grade-horaria{
+        margin-top: 6vw;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .card-grade-horaria{
+        margin-right: 2vw;
+        margin-bottom: 5vw;
+        align-items: center;
+        text-align: center;
+        width: 30%;
+        border: #CCCCCC solid 0.1vw;
+        border-radius: 1vw;
+        padding: 3vw 0vw;
+        cursor: pointer;
+    }
+    
+    .card-grade-horaria:nth-child(3n) {
+        margin-right: 0;
+    }
+
+    .card-grade-horaria p{
+        font-size: 1rem;
+        font-weight: 600;
+        color: #363D38;
+    }
+
+
+
+}

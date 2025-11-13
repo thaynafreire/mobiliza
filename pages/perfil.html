@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <script type="module" src="../js/../js/perfil.js" defer></script>
+    <link rel="stylesheet" href="../css/style-perfil.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Mobiliza</title>
+</head>
+<body>
+
+    <div class="menu-web">
+        <img src="../assets/img/logo-modo-claro-horizontal.png" alt="logo mobiliza">
+    </div>
+
+    <header class="topo">
+        <div class="perfil">
+            <div class="foto-perfil">
+                <img src="https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg" alt="foto-perfil">
+                <img src="../assets/img/atualizar-foto-perfil.png" alt="atualizar-foto-perfil" class="atualizar-foto-perfil" id="btn-atualizar-foto">
+                <input type="file" id="input-foto" accept="image/*" style="display: none;">
+            </div>
+
+            <div class="texto">
+                <p class="bemvindo">Bem-vindo!</p>
+                <h2 class="username">Username</h2>
+            </div>
+        </div>
+
+        <div class="logout">
+            <img src="../assets/img/logout.png" alt="logout">
+        </div>
+    </header>
+
+    <section class="opcoes">
+        <a href="perfil-linhas-favoritas.html" class="card">
+            <div class="icone">
+                <img src="../assets/img/perfil-linhas-favoritas.png" alt="favoritos">
+            </div>
+            <p>Linhas favoritas</p>
+            <span class="seta">›</span>
+        </a>
+
+        <a href="perfil-feedbacks-realizados.html" class="card">
+            <div class="icone">
+                <img src="../assets/img/perfil-feedbacks-realizados.png" alt="feedback">
+            </div>
+            <p>Feedbacks realizados</p>
+            <span class="seta">›</span>
+        </a>
+    </section>
+
+    <nav class="menu">
+
+        <a href="home.html" class="item-menu">
+            <img src="../assets/img/menu-inicio.png" alt="item início" class="icone-inicio" id="item-inicio">
+            <span>Início</span>
+        </a>
+
+        <a href="linhas.html" class="item-menu">
+            <img src="../assets/img/menu-linhas.png" alt="item linhas" class="icone-linhas" id="item-linhas">
+            <span class="icone-linhas-span">Linhas</span>
+        </a>
+
+        <a href="feedback.html" class="item-menu">
+            <img src="../assets/img/menu-feedback.png" alt="item feedback" class="icone-feedback" id="item-feedback">
+            <span>Feedback</span>
+        </a>
+
+        <a href="perfil.html" class="item-menu-ativo">
+            <img src="../assets/img/menu-perfil-ativo.png" alt="item perfil" class="icone-perfil" id="item-perfil">
+            <span class="icone-perfil-span">Perfil</span>
+        </a>
+
+    </nav>
+    
+</body>
+</html>

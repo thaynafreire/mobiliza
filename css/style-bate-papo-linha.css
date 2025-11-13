@@ -1,0 +1,837 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol, li{
+    list-style: none;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+
+    flex-direction: column;
+    display: flex;
+}
+
+@media (min-width: 641px) {
+    .menu-web {
+        position: fixed;         
+        top: 0;                  
+        left: 0;                 
+        width: 100%;             
+        height: 8vh;             
+        background-color: #FEFEFE;  
+        border: 0.5px solid #F6F6F6;
+        z-index: 1000;
+        display: flex;           
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3vw;           
+    }
+
+    .menu-web img {
+        position: absolute;
+        left: 0;
+        width: 5vw; 
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+        margin-left: 10vw;
+        cursor:auto;
+    }
+
+    .menu{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 10vw;  
+        height: 100vh;                                  
+        background-color: #FEFEFE;
+        display: flex;
+        flex-direction: column;       
+        align-items: flex-start;       
+        justify-content: flex-start;
+        padding: 12vh 2.2vw;              
+        gap: 3vh;                     
+        z-index: 1000;
+    }
+
+    .item-menu, 
+    .item-menu-ativo{
+        display: flex;
+        flex-direction: row;           
+        align-items: center;
+        gap: 1vw;                      
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .icone-inicio,
+    .icone-linhas,
+    .icone-feedback,
+    .icone-perfil{
+        width: 1.1vw;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .item-menu span,
+    .item-menu-ativo span{
+        font-size: 0.9rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .item-menu-ativo span{
+        color: #16A34A;
+        font-weight: 600;
+    }
+
+    .header-bate-papo {
+        margin-left: 10vw;
+        margin-top: 8vh;
+        display: flex;
+        flex-direction: column;
+        padding: 2vh 3vw;
+        width: calc(90vw);
+    }
+
+    .linha-foto {
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        margin-bottom: 2vh;
+    }
+    
+    #foto-perfil img {
+        width: 2vw;
+        height: 2vw;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .linha-onibus {
+        border-bottom: #dedede solid 0.2vw;
+        display: flex;
+        align-items: center;
+        gap: 1vw;
+        padding-bottom: 1vh;
+    }
+    
+    .icone-seta {
+        width: 0.8vw;
+        cursor: pointer;
+        margin-right: 2vw;
+    }
+    
+    .card-onibus {
+        background-color: #FEFEFE;
+        border: 1px solid #DADADA;
+        border-bottom: 0.3vw solid #888888;
+        border-radius: 0.5vw;
+        padding: 0.5vh 1vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: max-content;
+    }
+    
+    .conteudo-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .icone-transporte {
+        width: 1vw;
+        height: auto;
+    }
+    
+    .numero-onibus {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #363D38;
+        margin-left: 0.5vw;
+    }
+
+    .nome-linha {
+        margin-left: 1vw;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #363D38;
+        white-space: nowrap;
+    }
+
+    .bate-papo{
+        margin-left: 13vw;
+        margin-right: 3vw;
+        margin-top: 2vh;
+        height: calc(100vh - 20vh);
+        overflow-y: auto;
+        scroll-behavior: smooth;
+        padding-bottom: 2vh;
+    }
+
+    #container-mensagens {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bate-papo {
+        overflow-y: auto; 
+        -ms-overflow-style: none;  
+        scrollbar-width: none;     
+    }
+
+    .bate-papo::-webkit-scrollbar {
+        display: none; 
+    }
+
+    .bate-papo h5{
+        margin-top: 1vh;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #363D38;
+        text-align: center;
+        margin-bottom: 2vh;
+    }
+
+    .card-msg-outro-usuario{
+        margin-top: 1vh;
+        align-self: flex-start;
+        background-color: #E8E8E8;
+        border-radius: 0.5vw 0.5vw 0.5vw 0;
+        padding: 0;
+        max-width: 60%;
+        margin-bottom: 2vh;
+    }
+
+    .topo-msg{
+        text-align: center;
+        display: flex;
+        align-items: flex-start;
+        background-color: #16A34A;
+        border-radius: 0.5vw 0.5vw 0 0;
+        padding: 0.5vh 0;
+    }
+
+    .foto-perfil-user{
+        margin: 0.3vh 0 0 1vw;
+    }
+
+    .foto-perfil-user img{
+        width: 1.5vw;
+        height: 1.5vw;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .topo-msg p{
+        margin: 0.5vh 0 0 0.5vw;
+        font-size: 0.8rem;
+        color: #FEFEFE;
+    }
+
+    .card-msg-outro-usuario .conteudo-msg p {
+        margin: 1vh 1vw;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #464E49;
+    }
+
+    .card-msg-outro-usuario .horario-msg {
+        text-align: right;
+    }
+
+    .card-msg-outro-usuario .horario-msg p{
+        margin: 0.5vh 1vw 1vh 1vw;
+        font-size: 0.6rem;
+        line-height: 1.3;
+        color: #B0B0B0;
+    }
+
+    .card-msg-usuario{
+        margin-top: 1vh;
+        align-self: flex-end;
+        background-color: #F6F6F6;
+        border-radius: 0.5vw 0.5vw 0 0.5vw;
+        padding: 0;
+        max-width: 60%;
+        margin-bottom: 2vh;
+    }
+
+    .card-msg-usuario .topo-msg{
+        background-color: #1ABA55;
+    }
+
+    .card-msg-usuario .conteudo-msg p {
+        margin: 1vh 1vw;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #464E49;
+    }
+
+    .card-msg-usuario .horario-msg p{
+        margin: 0.5vh 1vw 1vh 1vw;
+        font-size: 0.6rem;
+        line-height: 1.3;
+        color: #B0B0B0;
+    }
+
+    .digitar-msg {
+        position: fixed;
+        bottom: 2vh;
+        left: 13vw;
+        right: 3vw;
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #FEFEFE;
+        padding: 1vh 0;
+    }
+    
+    .container-msg {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+    
+    #campo-msg {
+        font-family: "Inter", sans-serif;
+        padding: 1vh 1vw;
+        flex: 1;
+        border: none;
+        border-radius: 0.5vw 0 0 0.5vw;
+        outline: none;
+        font-size: 0.8rem;
+        color: #535353;
+        background-color: #F6F6F6;
+        height: 5vh;
+    }
+
+    #campo-msg::placeholder {
+        color: #B2B2B2; 
+        opacity: 1; 
+    }
+
+    #campo-msg:focus{
+        background-color: #f0f0f0;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    
+    .botao-enviar {
+        background-color: #16A34A;
+        border: none;
+        border-radius: 0 0.5vw 0.5vw 0;
+        height: 5vh;
+        width: 5vh;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .botao-enviar img {
+        width: auto;
+        height: 2vh;
+        object-fit: contain;
+    }
+
+    .botao-enviar:hover {
+        background-color: #19b552;
+    }
+
+    .loading-linha {
+        display: flex;
+        align-items: center;
+        gap: 1vw;
+    }
+
+    .loading-spinner-small {
+        width: 1.5vw;
+        height: 1.5vw;
+        border: 0.2vw solid #f3f3f3;
+        border-top: 0.2vw solid #16A34A;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-mensagens {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 5vh 0;
+        gap: 2vh;
+    }
+
+    .loading-spinner {
+        width: 3vw;
+        height: 3vw;
+        border: 0.3vw solid #f3f3f3;
+        border-top: 0.3vw solid #16A34A;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-mensagens p {
+        font-size: 1rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .sem-mensagens {
+        text-align: center;
+        margin: 5vh 0;
+    }
+
+    .sem-mensagens p {
+        font-size: 1rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+}
+
+@media (max-width: 640px) {
+    .menu-web{
+        display: none;
+    }
+
+    .menu{
+        position: fixed;
+        bottom: 1.8vh;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .item-menu{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu span{
+        font-size: 0.7rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .icone-inicio{
+        width: 17%;
+        height: auto;
+        margin-bottom: 0.5vh;
+    }
+
+    .icone-linhas{
+        margin-right: 2vw;
+        margin-top: -0.8vh;
+        width: 28%;
+        height: auto;
+        margin-bottom: 1.2vh;
+    }
+
+    .icone-linhas-span{
+        margin-right: 2vw;
+        margin-top: -1vh;
+    }
+
+    .icone-feedback{
+        width: 20%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil{
+        width: 16%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil-span{
+        margin-bottom: -0.2vh;
+    }
+
+    .item-menu-ativo{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu-ativo span{
+        font-size: 0.7rem;
+        color: #16A34A;
+        font-weight: 500;
+    }
+
+    .header-bate-papo {
+        display: flex;
+        flex-direction: column;
+        padding: 2vh 6vw;
+    }
+    
+
+    .linha-foto {
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        margin-bottom: 5vh;
+    }
+    
+    #foto-perfil img {
+        width: 7vw;
+        height: 7vw;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+
+    .linha-onibus {
+        border-bottom: #dedede solid 0.5vw;
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+    }
+    
+    .icone-seta {
+        width: 1.5vw;
+        cursor: pointer;
+        margin-right: 5vw;
+        margin-left: 2vw;
+        margin-bottom: 3vw;
+    }
+    
+    .card-onibus {
+        background-color: #FEFEFE;
+        border: 1px solid #DADADA;
+        border-bottom: 0.9vw solid #888888;
+        border-radius: 1vw;
+        padding: 0.4vh 1vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: max-content;
+        margin-bottom: 3vw;
+    }
+    
+    .conteudo-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .icone-transporte {
+        width: 3vw;
+        height: auto;
+    }
+    
+    .numero-onibus {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #363D38;
+        margin-left: 0.8vw;
+    }
+    
+
+    .nome-linha {
+        margin-left: 1.5vw;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: #363D38;
+        white-space: nowrap;
+        white-space: normal;         
+        word-wrap: break-word;      
+        max-width: 50vw; 
+        margin-bottom: 3vw;  
+    }
+
+    .bate-papo{
+        margin-left: 12vw;
+        margin-right: 12vw;
+        overflow-y: auto;
+        margin-bottom: 20vw;
+        scroll-behavior: smooth;
+        padding-bottom: 8vh;
+    }
+
+    .bate-papo {
+        overflow-y: auto; 
+        -ms-overflow-style: none;  
+        scrollbar-width: none;     
+    }
+
+    .bate-papo::-webkit-scrollbar {
+        display: none; 
+    }
+
+    .bate-papo h5{
+        margin-top: 3vw;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #363D38;
+        text-align: center;
+    }
+
+    .card-msg-outro-usuario{
+        margin-top: 5vw;
+        align-self: flex-start;
+        background-color: #E8E8E8;
+        border-radius: 1vw 1vw 1vw 0;
+        padding: 0vw 0vw 3vw 0vw;
+        width: 90%;
+        margin-bottom: 10vw;
+    }
+
+    .topo-msg{
+        text-align: center;
+        display: flex;
+        align-items: flex-start;
+        height: 10%;
+        background-color: #16A34A;
+        border-radius: 1vw 1vw 0vw 0vw;
+    }
+
+    .foto-perfil-user{
+        margin-top: 1vw;
+        margin-left: 5vw;
+        margin-right: 2vw;
+    }
+
+    .foto-perfil-user img{
+        width: 5vw;
+        height: 5vw;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .topo-msg p{
+        margin-top: 1.5vw;
+        font-size: 0.8rem;
+        color: #FEFEFE;
+    }
+
+    .card-msg-outro-usuario .conteudo-msg p {
+        margin-left: 7vw;
+        margin-right: 5vw;
+        margin-top: 3vw;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #464E49;
+    }
+
+    .card-msg-outro-usuario .horario-msg {
+        text-align: right;
+    }
+
+    .card-msg-outro-usuario .horario-msg p{
+        margin-left: 5vw;
+        margin-right: 5vw;
+        margin-top: 3vw;
+        font-size: 0.6rem;
+        line-height: 1.3;
+        color: #B0B0B0;
+    }
+
+    .card-msg-usuario{
+        margin-top: 5vw;
+        align-self: flex-end;
+        background-color: #F6F6F6;
+        border-radius: 1vw 1vw 0vw 1vw;
+        padding: 0vw 0vw 3vw 0vw;
+        width: 90%;
+        margin-bottom: 10vw;
+        margin-left: 5vw;
+    }
+
+    .topo-msg{
+        text-align: center;
+        display: flex;
+        align-items: flex-start;
+        height: 10%;
+        background-color: #1ABA55;
+        border-radius: 1vw 1vw 0vw 0vw;
+    }
+
+    .foto-perfil-user{
+        margin-top: 1vw;
+        margin-left: 5vw;
+        margin-right: 2vw;
+    }
+
+    .foto-perfil-user img{
+        width: 5vw;
+        height: 5vw;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .topo-msg p{
+        margin-top: 1.5vw;
+        font-size: 0.8rem;
+        color: #FEFEFE;
+    }
+
+    .card-msg-usuario .conteudo-msg p {
+        margin-left: 7vw;
+        margin-right: 5vw;
+        margin-top: 3vw;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #464E49;
+    }
+
+    .card-msg-usuario .horario-msg {
+        text-align: right;
+    }
+
+    .card-msg-usuario .horario-msg p{
+        margin-left: 5vw;
+        margin-right: 5vw;
+        margin-top: 3vw;
+        font-size: 0.6rem;
+        line-height: 1.3;
+        color: #B0B0B0;
+    }
+
+    .digitar-msg {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        background-color: #FEFEFE;
+        padding: 2vh 0 12vh 0;
+    }
+    
+    .container-msg {
+        display: flex;
+        align-items: center;
+    }
+    
+    #campo-msg {
+        width: 1.7rem;        
+        height: 1.7rem; 
+        font-family: "Inter", sans-serif;
+        padding: 0.8vh 5vw;
+        width: 70vw;
+        border: none;
+        border-radius: 0.9vw 0 0 0.9vw;
+        outline: none;
+        font-size: 0.7rem;
+        color: #535353;
+        background-color: #F6F6F6;
+    }
+
+    #campo-msg::placeholder {
+        color: #B2B2B2; 
+        opacity: 1; 
+    }
+
+    #campo-msg:focus{
+        background-color: #f0f0f0;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    
+    
+    .botao-enviar {
+        margin-left: 1vw;
+        background-color: #16A34A;
+        border: none;
+        border-radius: 0 0.9vw 0.9vw 0;
+        width: 1.7rem;        
+        height: 1.7rem; 
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .botao-enviar img {
+        width: auto;
+        height: 1.4vh;
+        object-fit: contain;
+    }
+
+    .botao-enviar:hover {
+        background-color: #19b552;
+    }
+
+    .loading-linha {
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+        margin-bottom: 3vw;
+    }
+
+    .loading-spinner-small {
+        width: 5vw;
+        height: 5vw;
+        border: 0.8vw solid #f3f3f3;
+        border-top: 0.8vw solid #16A34A;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-mensagens {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 10vh 0;
+        gap: 2vh;
+    }
+
+    .loading-spinner {
+        width: 8vw;
+        height: 8vw;
+        border: 1vw solid #f3f3f3;
+        border-top: 1vw solid #16A34A;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    .loading-mensagens p {
+        font-size: 1rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .sem-mensagens {
+        text-align: center;
+        margin: 10vh 0;
+    }
+
+    .sem-mensagens p {
+        font-size: 1rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+}

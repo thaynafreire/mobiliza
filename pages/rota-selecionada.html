@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <script type="module" src="../js/rota-selecionada.js" defer></script>
+    <link rel="stylesheet" href="../css/style-rota-selecionada.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Mobiliza</title>
+</head>
+<body>
+    <div class="menu-web">
+        <a href="home.html">
+            <img src="../assets/img/logo-modo-claro-horizontal.png" alt="logo mobiliza">
+        </a>
+    </div>
+
+    <nav class="menu">
+
+        <a href="home.html" class="item-menu-ativo">
+            <img src="../assets/img/menu-inicio-ativo.png" alt="item início" class="icone-inicio" id="item-inicio">
+            <span>Início</span>
+        </a>
+
+        <a href="linhas.html" class="item-menu">
+            <img src="../assets/img/menu-linhas.png" alt="item linhas" class="icone-linhas" id="item-linhas">
+            <span class="icone-linhas-span">Linhas</span>
+        </a>
+
+        <a href="feedback.html" class="item-menu">
+            <img src="../assets/img/menu-feedback.png" alt="item feedback" class="icone-feedback" id="item-feedback">
+            <span>Feedback</span>
+        </a>
+
+        <a href="perfil.html" class="item-menu">
+            <img src="../assets/img/menu-perfil.png" alt="item perfil" class="icone-perfil" id="item-perfil">
+            <span class="icone-perfil-span">Perfil</span>
+        </a>
+
+    </nav>
+
+        <section class="retangulo-superior">
+
+            <div class="header-retangulo">
+                <div id="foto-perfil" style="cursor: pointer;">
+                    <img src="https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg" alt="Foto de perfil do usuário">
+                </div>
+            </div>
+
+            <div class="rota-selecionada">
+                <div class="card">
+                    <div class="icon">
+                        <img src="../assets/img/rotas-transporte.png" alt="onibus">
+                    </div>
+
+                    <div class="card-content">
+                        <div class="linhas">
+                            <span class="linha azul">392</span>
+                            <span class="seta">›</span>
+                            <span class="linha azul">102</span>
+                            <span class="linha laranja">392</span>
+                            <span class="linha roxa">JA149</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <h4 class="titulo-rota-selecionada">Rota Detalhada</h4>
+
+        <div class="rota-detalhada">
+
+            <div class="localizacao-partida">
+                <p id="localizacao-da-partida">Localização da partida</p>
+            </div>
+
+            <div class="rota-a-pe">
+                <div>
+                    <img id="rotas-a-pe" src="../assets/img/rotas-a-pe.png" alt="a pé">
+                    <p id="descricao">A pé</p>
+                </div>
+
+                <div class="metros-a-pe">
+                    <img id="seta-pra-baixo" src="../assets/img/seta-pra-baixo.png" alt="">
+                    <p id="distancia_metros">150m</p>
+                </div>
+            </div>
+
+            <div class="linha-transporte">
+                <span class="linha azul" id="linha">392</span>
+                <p id="descricao">Nome da linha</p>
+            </div>
+
+            <div class="ponto-transporte">
+                <p id="para">Jandira</p>
+            </div>
+
+
+
+
+            <div class="rota-a-pe">
+                <div>
+                    <img id="rotas-a-pe" src="../assets/img/rotas-a-pe.png" alt="a pé">
+                    <p>A pé</p>
+                </div>
+
+                <div class="metros-a-pe">
+                    <img id="seta-pra-baixo" src="../assets/img/seta-pra-baixo.png" alt="">
+                    <p id="distancia_metros">60m</p>
+                </div>
+            </div>
+
+                        <div class="linha-transporte">
+                <span class="linha azul">392</span>
+                <p>Nome da linha</p>
+            </div>
+
+                        <div class="rota-a-pe">
+                <div>
+                    <img id="rotas-a-pe" src="../assets/img/rotas-a-pe.png" alt="a pé">
+                    <p>A pé</p>
+                </div>
+
+                <div class="metros-a-pe">
+                    <img id="seta-pra-baixo" src="../assets/img/seta-pra-baixo.png" alt="">
+                    <p id="distancia_metros">150m</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="chegada-destino">
+                <p id="destino">Exemplo destino da rota</p>
+            </div>
+
+        </div>
+    
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <script type="module" src="../js/rotas.js" defer></script>
+    <link rel="stylesheet" href="../css/style-rotas.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Mobiliza</title>
+</head>
+<body>
+    <div class="menu-web">
+        <a href="home.html">
+            <img src="../assets/img/logo-modo-claro-horizontal.png" alt="logo mobiliza">
+        </a>
+    </div>
+    
+    <main class="conteudo">
+        <section class="retangulo-superior">
+            <div class="header-retangulo">
+                <div id="foto-perfil" style="cursor: pointer;">
+                    <img src="https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg" alt="Foto de perfil do usuário">
+                </div>
+            </div>
+
+            <div class="conteudo-inferior">
+
+                <div class="card-rota">
+                    <div class="linha-conexao">
+                        <div class="ponto partida"></div>
+                        <div class="pontilhado"></div>
+                        <div class="linha-horizontal"></div>
+                        <div class="ponto destino"></div>
+                    </div>
+
+                    <div class="info-rota">
+                        <div class="secao">
+                            <p class="titulo">Partida</p>
+                            <p class="local-partida">Selecione o local de partida</p>
+                        </div>
+
+                        <div class="linha-divisoria"></div>
+
+                        <div class="secao">
+                            <p class="titulo">Destino</p>
+                            <p class="local-destino">Selecione um destino</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <h4 class="titulo-rotas">Rotas</h4>
+        
+        <div id="loading-container" class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Carregando rotas...</p>
+        </div>
+        
+        <div class="opcoes-rotas" style="display: none;">
+            <!-- As opções de rotas serão geradas dinamicamente pelo JavaScript -->
+        </div>
+
+    </main>
+
+    <nav class="menu">
+
+        <a href="home.html" class="item-menu-ativo">
+            <img src="../assets/img/menu-inicio-ativo.png" alt="item início" class="icone-inicio" id="item-inicio">
+            <span>Início</span>
+        </a>
+
+        <a href="linhas.html" class="item-menu">
+            <img src="../assets/img/menu-linhas.png" alt="item linhas" class="icone-linhas" id="item-linhas">
+            <span class="icone-linhas-span">Linhas</span>
+        </a>
+
+        <a href="feedback.html" class="item-menu">
+            <img src="../assets/img/menu-feedback.png" alt="item feedback" class="icone-feedback" id="item-feedback">
+            <span>Feedback</span>
+        </a>
+
+        <a href="perfil.html" class="item-menu">
+            <img src="../assets/img/menu-perfil.png" alt="item perfil" class="icone-perfil" id="item-perfil">
+            <span class="icone-perfil-span">Perfil</span>
+        </a>
+
+    </nav>
+    
+</body>
+</html>

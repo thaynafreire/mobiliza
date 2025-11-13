@@ -1,0 +1,428 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol, li{
+    list-style: none;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+
+    flex-direction: column;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logincontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8%;       
+    flex-wrap: wrap; 
+    width: 100%;
+    min-height: 100vh;
+    padding: 2vw; 
+}
+
+
+.loginleft img {
+    max-width: 700px; 
+    width: 100%;
+    height: auto;
+}
+
+.loginright {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;       
+    max-width: 400px;  
+    padding: 2vw;      
+}
+
+.canto-superior{
+    display: none;
+}
+
+.canto-inferior {
+    display: none;
+}
+
+.mensagem-inicial{
+    font-family: "Inter", sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h3{
+    font-size: 2rem;
+    font-weight: 700;
+    color: #363D38;
+    margin-bottom: 3%;
+}
+
+
+h1{
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #808080;
+    margin-bottom: 22%;
+}
+
+.box-login{
+    font-family: "Inter", sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: start;
+}
+
+label{
+    display: block;
+    font-size: 0.9rem;
+    color: #363D38;
+    font-weight: 500;
+    margin-bottom: 1%;
+}
+
+.icone-inputs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%; 
+    max-width: 500px; 
+    margin-bottom: 4%;
+}
+
+
+.icone-inputs img {
+    position: absolute;
+    left: 4%;
+    width: 5.5%;
+    height: auto;
+}
+
+.icone-inputs input {
+    width: 80vw;
+    padding: 2.5% 1% 2.5% 14%;
+    font-size: 0.8rem;
+    border: 1px solid #D2D2D2;
+    border-radius: 4px;
+    outline: none; 
+    color: #363D38;
+}
+
+::placeholder{
+    color: #D2D2D2;
+}
+
+input:focus {
+    border-color: #16A34A;
+    outline: none;
+    transition: all 0.3s ease; 
+}
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px #fefefe inset; 
+    -webkit-text-fill-color: #363D38; 
+    transition: background-color 5000s ease-in-out; 
+}
+
+#img-senha {
+    position: absolute;
+    left: 4%;
+    width: 4%;
+    height: auto;
+}
+
+#esqueceu-senha {
+    margin-top: -1vh;
+    text-align: right;
+    margin-bottom: 8%;
+}
+
+#esqueceu-senha a {
+    font-size: 0.8rem;
+    color: #16A34A;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#esqueceu-senha a:hover {
+    text-decoration: underline;
+}
+
+#login{
+    margin-top: 2%;
+    font-family: "Inter", sans-serif;
+    width: 100%;
+    padding: 3%;
+    border: none;
+    border-radius: 7px;
+    background-color: #16A34A;
+    color: #FEFEFE;
+    font-weight: 400;
+    cursor: pointer;
+    margin-bottom: 2vw;
+    transition: 0.4s;
+    font-size: 0.9rem;
+} 
+
+#login:hover {
+    background-color: #19b552;
+}
+
+.divisor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0; 
+    width: 20vw;          
+}   
+
+.linha {
+    height: 1.2px;
+    background-color: #E6E6E6;
+    flex-grow: 1; 
+}
+
+.divisor span {
+    margin: 0 8px; 
+    font-size: 0.7rem; 
+    color: #C7C7C7;
+}
+
+.link{
+    color: #16A34A;
+    font-weight: inherit;
+}
+
+#mensagem-registre-se{
+    text-align: center;
+    font-size: 0.8rem;
+    color: #808080;
+    margin-top: 3%;
+    font-weight: 300;
+    transition: 0.3s;
+}
+
+#mensagem-registre-se a:hover {
+    text-decoration: underline;
+}
+
+
+@media (max-width: 640px) {
+
+    .loginleft{
+        display: none;
+    }
+
+    .canto-superior{
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 30%;   
+        height: 3%;   
+        background: #16A34A; 
+        border-bottom-right-radius: 60px; 
+    }
+
+    .canto-inferior {
+        display: block;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 30%;   
+        height: 3%; 
+        background: #16A34A;
+        border-top-left-radius: 60px; 
+    }
+
+    .mensagem-inicial{
+        font-family: "Inter", sans-serif;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    h3{
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #363D38;
+        margin-bottom: 3%;
+    }
+
+
+    h1{
+        font-size: 1rem;
+        font-weight: 300;
+        color: #808080;
+        margin-bottom: 11%;
+    }
+
+    .box-login{
+        font-family: "Inter", sans-serif;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: start;
+    }
+
+    label{
+        display: block;
+        font-size: 0.8rem;
+        color: #363D38;
+        font-weight: 500;
+        margin-bottom: 1%;
+    }
+
+    .icone-inputs {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%; 
+        max-width: 400px; 
+        margin-bottom: 4%;
+    }
+
+
+    .icone-inputs img {
+        position: absolute;
+        left: 2.5vw;
+        width: 5vw;
+        height: auto;
+    }
+
+    .icone-inputs input {
+        width: 80vw;
+        padding: 2vw 2.5vw 2vw 10vw; 
+        font-size: 0.7rem;
+        border: 1px solid #D2D2D2;
+        border-radius: 4px; 
+        outline: none; 
+        color: #363D38;
+    }
+
+    ::placeholder{
+        color: #D2D2D2;
+    }
+
+    input:focus {
+        border-color: #16A34A;
+        outline: none;
+        transition: all 0.3s ease; 
+    }
+
+    input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0px 1000px #fefefe inset; 
+        -webkit-text-fill-color: #363D38; 
+        transition: background-color 5000s ease-in-out; 
+    }
+    
+
+    #img-senha {
+        position: absolute;
+        left: 2.5vw;
+        width: 3.5vw;
+        height: auto;
+    }
+
+    #login{
+        margin-top: 4vw;
+        font-family: "Inter", sans-serif;
+        width: 100%;
+        padding: 2vw;
+        border: none;
+        border-radius: 7px;
+        background-color: #16A34A;
+        color: #FEFEFE;
+        font-weight: 400;
+        cursor: pointer;
+        margin-bottom: 2vw;
+        transition: 0.4s;
+    } 
+
+    #esqueceu-senha {
+        text-align: right;
+        width: 80vw;
+        max-width: 400px;
+        margin-top: -2vw;
+        margin-bottom: 4vw;
+    }
+    
+    #esqueceu-senha a {
+        font-size: 0.7rem;
+        color: #16A34A;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    
+    #esqueceu-senha a:hover {
+        text-decoration: underline;
+    }
+
+    #login:hover {
+        background-color: #19b552;
+    }
+
+    .divisor {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 16px 0; 
+        width: 80%;          
+        max-width: 500px;
+    }   
+
+    .linha {
+        height: 1px;
+        background-color: #E6E6E6;
+        flex-grow: 1; 
+    }
+
+    .divisor span {
+        margin: 0 8px; 
+        font-size: 10px; 
+        color: #C7C7C7;
+    }
+
+    .link{
+        color: #16A34A;
+        font-weight: inherit;
+    }
+
+    #mensagem-registre-se{
+        text-align: center;
+        font-size: 0.7rem;
+        color: #808080;
+        margin-top: 0.5vw;
+        font-weight: 300;
+        transition: 0.3s;
+    }
+    
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <script type="module" src="../js/add-feedback.js" defer></script>
+    <link rel="stylesheet" href="../css/style-add-feedback.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Mobiliza</title>
+</head>
+<body>
+    <div class="menu-web">
+        <img src="../assets/img/logo-modo-claro-horizontal.png" alt="logo mobiliza">
+    </div>
+
+    <div class="page-wrapper">
+        <div class="avatar" style="cursor: pointer;">
+            <img src="https://i.pinimg.com/736x/2c/47/d5/2c47d5dd5b532f83bb55c4cd6f5bd1ef.jpg" alt="Foto de perfil do usuário">
+        </div>
+
+        <div class="card">
+            <header class="card-header">Deixe seu Feedback!</header>
+
+            <main class="card-body">
+                <label class="label">Qual linha você deseja avaliar?</label>
+                <div class="search-row">
+                    <input class="search-input" placeholder="" />
+                    <button class="search-btn" aria-label="buscar">
+                        <img src="../assets/img/lupa.png" alt="Pesquisar">
+                    </button>
+                </div>
+
+                <label class="label">Como foi sua experiência?</label>
+                <div class="mood-row">
+                    <button class="mood mood-good" title="bom" aria-pressed="false">
+                        <img src="../assets/img/nota-positiva-cinza.png" alt="Bom">
+                    </button>
+                    <button class="mood mood-neutral" title="regular" aria-pressed="false">
+                        <img src="../assets/img/nota-neutra-cinza.png" alt="Regular">
+                    </button>
+                    <button class="mood mood-bad" title="ruim" aria-pressed="false">
+                        <img src="../assets/img/nota-negativa-cinza.png" alt="Ruim">
+                    </button>
+                </div>
+
+                <label class="label">Compartilhe sua opinião</label>
+                <textarea class="opinion" placeholder="Sua opinião é importante, conte sua experiência.."></textarea>
+            </main>
+        </div>
+
+        <button class="submit-btn">Enviar Feedback</button>
+    </div>
+
+    <nav class="menu">
+        <a href="home.html" class="item-menu">
+            <img src="../assets/img/menu-inicio.png" alt="item início" class="icone-inicio" id="item-inicio">
+            <span>Início</span>
+        </a>
+
+        <a href="linhas.html" class="item-menu">
+            <img src="../assets/img/menu-linhas.png" alt="item linhas" class="icone-linhas" id="item-linhas">
+            <span class="icone-linhas-span">Linhas</span>
+        </a>
+
+        <a href="feedback.html" class="item-menu-ativo">
+            <img src="../assets/img/menu-feedback-ativo.png" alt="item feedback" class="icone-feedback" id="item-feedback">
+            <span>Feedback</span>
+        </a>
+
+        <a href="perfil.html" class="item-menu">
+            <img src="../assets/img/menu-perfil.png" alt="item perfil" class="icone-perfil" id="item-perfil">
+            <span class="icone-perfil-span">Perfil</span>
+        </a>
+    </nav>
+    
+</body>
+</html>

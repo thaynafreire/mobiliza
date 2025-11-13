@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+
+<!-- toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<!-- toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script type="module" src="../js/login.js" defer></script>
+    <link rel="stylesheet" href="../css/style-login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+
+    <title>Mobiliza</title>
+</head>
+<body>
+
+    <div class="canto-superior"> </div>
+
+    <div class="canto-inferior"></div>
+
+
+    <div class="logincontainer">
+
+        <div class="loginright">
+
+
+            <div class="box-login">
+
+                <div class="mensagem-inicial">
+                    <h3>Bem vindo de volta!</h3>
+                    <h1>Entre para acessar sua conta</h1>
+                </div>
+
+                <form>
+                    
+                    <label for="email">Email ou username</label>
+                    <div class="icone-inputs">
+                        <img src="../assets/img/email.png" alt="icone email">
+                        <input type="text" id="email" placeholder="Digite seu email/username">
+                    </div>
+        
+                    <label for="senha">Senha</label>
+                    <div class="icone-inputs">
+                        <img src="../assets/img/password.png" alt="icone senha" id="img-senha" style="cursor: pointer;">
+                        <input type="password" id="senha" placeholder="Digite sua senha">
+                    </div>
+        
+                    <p id="esqueceu-senha"><a href="rec-senha.html">Esqueceu a senha?</a></p>
+        
+                    <div class="login">
+                        <button type="button" class="button" id="login">Entrar</button>
+                    </div>
+        
+                </form>
+        
+                <div class="divisor">
+                    <div class="linha"></div>
+                    <span>Ou</span>
+                    <div class="linha"></div>
+                </div>
+        
+                <p id="mensagem-registre-se">Não possui uma conta? <a href="cadastro.html" class="link">Registre-se</a></p>
+        
+            </div>
+
+    
+        </div>
+
+        <div class="loginleft">
+            <img src="../assets/img/base-img.png" alt="imagem-base">
+        </div>
+
+    </div>
+
+
+    
+</body>
+</html>

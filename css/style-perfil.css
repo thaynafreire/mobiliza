@@ -1,0 +1,385 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol, li{
+    list-style: none;
+}
+
+body{
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: #fefefe;
+    flex-direction: column;
+    display: flex;
+}
+
+@media (min-width: 641px) {
+    .menu-web {
+        position: fixed;         
+        top: 0;                  
+        left: 0;                 
+        width: 100%;             
+        height: 8vh;             
+        background-color: #FEFEFE;  
+        border: 0.5px solid #F6F6F6;
+        z-index: 1000;
+        display: flex;           
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 3vw;           
+    }
+
+    .menu-web img {
+        position: absolute;
+        left: 0;
+        width: 5vw; 
+        height: auto;
+        object-fit: contain;
+        cursor: pointer;
+        margin-left: 10vw;
+        cursor:auto;
+    }
+
+    .menu{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 10vw;  
+        height: 100vh;                                  
+        background-color: #FEFEFE;
+        display: flex;
+        flex-direction: column;       
+        align-items: flex-start;       
+        justify-content: flex-start;
+        padding: 12vh 2.2vw;              
+        gap: 3vh;                     
+        z-index: 1000;
+    }
+
+    .item-menu, 
+    .item-menu-ativo{
+        display: flex;
+        flex-direction: row;           
+        align-items: center;
+        gap: 1vw;                      
+        width: 100%;
+        cursor: pointer;
+    }
+
+    .icone-inicio,
+    .icone-linhas,
+    .icone-feedback,
+    .icone-perfil{
+        width: 1.1vw;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .item-menu span,
+    .item-menu-ativo span{
+        font-size: 0.9rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .item-menu-ativo span{
+        color: #16A34A;
+        font-weight: 600;
+    }
+
+    .topo {
+        margin-left: 10vw;
+        margin-top: 8vh;
+        padding: 4vh 3vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .perfil {
+        display: flex;
+        align-items: center;
+        gap: 2vw;
+    }
+
+    .foto-perfil {
+        width: 4vw;
+        height: 4vw;
+        border-radius: 50%;
+        overflow: visible;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .foto-perfil img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .atualizar-foto-perfil {
+        position: absolute;
+        bottom: -0.3vw;
+        right: -0.3vw;
+        width: 1.2vw !important;
+        height: 1.2vw !important;
+        cursor: pointer;
+    }
+
+    .texto .bemvindo {
+        color: #777;
+        font-size: 1.1rem;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .texto .username {
+        margin: 0;
+        font-size: 1.8rem;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .logout img {
+        width: 0.8vw;
+        height: auto;
+        opacity: 0.8;
+        cursor: pointer;
+        margin-right: 50vw;
+    }
+
+    .opcoes {
+        margin-left: 10vw;
+        margin-top: 2vh;
+        background: #f5f5f5;
+        padding: 4vh 3vw;
+        border-top-left-radius: 2rem;
+        border-top-right-radius: 2rem;
+        flex: 1;
+    }
+
+    .card {
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        padding: 2vh 2vw;
+        margin-bottom: 2vh;
+        border-radius: 1rem;
+        font-size: 1.1rem;
+        color: #333;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        background: #f0f0f0;
+    }
+
+    .card .icone img {
+        width: 1.4vw;
+        height: auto;
+        margin-right: 1.5vw;
+    }
+
+    .card .seta {
+        position: absolute;
+        right: 2vw;
+        font-size: 2rem;
+        color: #777;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 0;
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+
+    .menu-web{
+        display: none;
+    }
+
+    .topo {
+        padding: 18vh 12vw 15vh 4vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .perfil {
+        display: flex;
+        align-items: center;
+        gap: 4vw;
+    }
+
+    .foto-perfil {
+        width: 18vw;
+        height: 18vw;
+        border-radius: 50%;
+        overflow: visible;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+    .foto-perfil img {
+        width: 15vw;
+        height: 15vw;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .atualizar-foto-perfil {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 5vw !important;
+        height: 5vw !important;
+        cursor: pointer;
+    }
+
+    .texto .bemvindo {
+        color: #777;
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .texto .username {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .logout img {
+        width: 3vw;
+        height: auto;
+        opacity: 0.8;
+        cursor: pointer;
+    }
+
+    .opcoes {
+        background: #f5f5f5;
+        padding: 4vh 4vw 4vh 4vw;
+        border-top-left-radius: 2rem;
+        border-top-right-radius: 2rem;
+        min-height: calc(100vh - 49vh);
+        max-height: calc(100vh - 15vh);
+        overflow-y: auto;
+    }
+
+    .card {
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        padding: 4vh 4vw;
+        margin-bottom: 3vh;
+        border-radius: 1rem;
+        font-size: 1rem;
+        color: #333;
+        position: relative;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .card .icone img {
+        width: 6vw;
+        height: auto;
+        margin-right: 4vw;
+    }
+
+    .card .seta {
+        position: absolute;
+        right: 4vw;
+        font-size: 1.1rem;
+        color: #5E6961;
+    }
+
+    .menu{
+        position: fixed;
+        bottom: 1.8vh;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .item-menu{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu span{
+        font-size: 0.7rem;
+        color: #888888;
+        font-weight: 500;
+    }
+
+    .icone-inicio{
+        width: 17%;
+        height: auto;
+        margin-bottom: 0.5vh;
+    }
+
+    .icone-linhas{
+        margin-right: 2vw;
+        margin-top: -0.8vh;
+        width: 28%;
+        height: auto;
+        margin-bottom: 1.2vh;
+    }
+
+    .icone-linhas-span{
+        margin-right: 2vw;
+        margin-top: -1vh;
+    }
+
+    .icone-feedback{
+        width: 20%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil{
+        width: 16%;
+        height: auto;
+        margin-bottom: 0.6vh;
+    }
+
+    .icone-perfil-span{
+        margin-bottom: -0.2vh;
+    }
+
+    .item-menu-ativo{
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .item-menu-ativo span{
+        font-size: 0.7rem;
+        color: #16A34A;
+        font-weight: 500;
+    }
+}

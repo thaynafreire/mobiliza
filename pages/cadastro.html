@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon.PNG">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon.PNG">
+    <link rel="shortcut icon" href="../assets/img/favicon.PNG">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <script src="../js/cadastro.js" defer type="module"></script>
+
+    <!-- toastify CSS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+<!-- toastify JS -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <link rel="stylesheet" href="./style.css">
+    <title>Mobiliza</title>
+</head>
+<body>
+
+    <div class="canto-superior"></div>
+
+    <div class="canto-inferior"></div>
+
+
+    <div class="cadastrocontainer">
+
+        <div class="cadastroleft">
+            <img src="../assets/img/base-img.png" alt="imagem-base">
+        </div>
+
+        <div class="cadastroright">
+            
+            <div class="box-cadastro">
+
+            <div class="mensagem-inicial">
+                <h3>Bem vindo ao <span class="degrade">Mobiliza</span>!</h3>
+                <h1>Cadastre-se para ter acesso a sua conta</h1>
+            </div>
+
+            <form>
+
+                <label for="nome">Nome Completo</label>
+                <div class="icone-inputs">
+                    <img src="../assets/img/profile.png" alt="icone perfil">
+                    <input type="text" id="nome" placeholder="Digite seu nome completo">
+                </div>
+
+                <label for="nome-usuario">Nome de Usuário</label>
+                <div class="icone-inputs">
+                    <img src="../assets/img/profile.png" alt="icone perfil">
+                    <input type="text" id="nome-usuario" placeholder="Digite seu nome de usuário">
+                </div>
+
+                <label for="email">Email</label>
+                <div class="icone-inputs">
+                    <img src="../assets/img/email.png" alt="icone email">
+                    <input type="text" id="email" placeholder="Digite seu email">
+                </div>
+
+                <label for="senha">Senha</label>
+                <div class="icone-inputs">
+                    <img src="../assets/img/password.png" alt="icone senha" id="img-senha" style="cursor: pointer;">
+                    <input type="password" id="senha" placeholder="Digite sua senha">
+                </div>
+
+                <div class="register">
+                    <button type="button" class="button" id="cadastro">Cadastrar</button>
+                </div>
+
+            </form>
+
+            <div class="divisor">
+                <div class="linha"></div>
+                <span>Ou</span>
+                <div class="linha"></div>
+            </div>
+
+            <p id="mensagem-login">Já possui uma conta? <a href="login.html" class="link">Entrar</a></p>
+
+            </div>
+            
+        </div>
+
+    </div>
+
+    
+</body>
+</html>

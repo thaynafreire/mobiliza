@@ -119,7 +119,7 @@ function exibirMensagens(mensagens) {
     containerMensagens.innerHTML = '';
     
     // Inverte a ordem para mostrar mensagens mais recentes embaixo
-    const mensagensOrdenadas = mensagens.reverse();
+    const mensagensOrdenadas = mensagens.sort((a, b) => new Date(a.data_envio) - new Date(b.data_envio));
     
     mensagensOrdenadas.forEach(msg => {
         const usuario = msg.usuario[0]; // Pega o primeiro usuário do array

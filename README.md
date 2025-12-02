@@ -1,6 +1,5 @@
 # Mobiliza — Projeto de TCC (Front-end)
-![Mockup do Projeto Mobiliza](<img width="5120" height="2694" alt="image" src="https://github.com/user-attachments/assets/761c9891-908d-4439-b63e-ede61bed6f2c" />
-)
+![Mockup do Projeto Mobiliza](https://ibb.co/mr9pwPzK")
 
 
 **Mobiliza** é um projeto de mobilidade urbana desenvolvido como Trabalho de Conclusão do Curso Técnico em Desenvolvimento de Sistemas do **[SENAI Jandira](https://sp.senai.br/unidade/jandira)**.
@@ -32,7 +31,7 @@ O projeto está hospedado e pode ser acessado através do link:
 
 ---
 
-## 📁 Estrutura do Repositório
+## Estrutura do Repositório
 ```
 
 📦 mobiliza
@@ -60,5 +59,3 @@ Curso Técnico em Desenvolvimento de Sistemas —
 
 ## Licença
 Este projeto é de uso acadêmico e não possui fins comerciais.
-
-Se quiser, posso **gerar um mockup bonitão pra você** também — é só mandar uma imagem do projeto!

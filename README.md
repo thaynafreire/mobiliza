@@ -1,5 +1,5 @@
 # Mobiliza — Projeto de TCC (Front-end)
-![Mockup do Projeto Mobiliza](https://ibb.co/mr9pwPzK")
+![Mockup do Projeto Mobiliza](https://ibb.co/mr9pwPzK)
 
 
 **Mobiliza** é um projeto de mobilidade urbana desenvolvido como Trabalho de Conclusão do Curso Técnico em Desenvolvimento de Sistemas do **[SENAI Jandira](https://sp.senai.br/unidade/jandira)**.
